@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 «Б» — Расписание уроков и звонков (ColorOS 17 • 5×6)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --accent-hex: #3B82F6;
+      --accent-rgb: 59, 130, 246;
+      --accent-secondary-rgb: 99, 102, 241;
+      --glass-blur: 28px;
+      --glass-alpha: 0.56;
+      --glass-elevated-alpha: 0.72;
+      --bg-base: #0B0E14;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.08);
+      --glass-bg-rgb: 22, 27, 38;
+      --glass-elevated-rgb: 34, 41, 56;
+      --widget-scale: 1;
+    }
+
+    html:not(.dark) {
+      --bg-base: #E9EFF8;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-highlight: rgba(255, 255, 255, 0.45);
+      --glass-bg-rgb: 255, 255, 255;
+      --glass-elevated-rgb: 241, 245, 252;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.3s ease;
+    }
+
+    /* Фоновый слой с обоями и динамическими световыми пятнами ColorOS 17 */
+    #ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background-image 0.4s ease;
+    }
+
+    .ambient-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.62;
+      pointer-events: none;
+      transition: background 0.5s ease, opacity 0.4s ease;
+      animation: floatBlob 18s ease-in-out infinite alternate;
+    }
+
+    html:not(.dark) .ambient-blob {
+      opacity: 0.55;
+      filter: blur(75px);
+    }
+
+    .blob-1 {
+      width: 360px;
+      height: 360px;
+      top: -90px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.75) 0%, rgba(var(--accent-rgb), 0) 70%);
+    }
+
+    .blob-2 {
+      width: 400px;
+      height: 400px;
+      top: 32%;
+      right: -120px;
+      animation-delay: -6s;
+      background: radial-gradient(circle, rgba(var(--accent-secondary-rgb), 0.65) 0%, rgba(var(--accent-secondary-rgb), 0) 70%);
+    }
+
+    .blob-3 {
+      width: 340px;
+      height: 340px;
+      bottom: -80px;
+      left: 15%;
+      animation-delay: -11s;
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.5) 0%, rgba(var(--accent-secondary-rgb), 0) 72%);
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(24px, -18px) scale(1.07); }
+      100% { transform: translate(-18px, 22px) scale(0.96); }
+    }
+
+    /* Акриловое многослойное стекло ColorOS 17 */
+    .cos-glass {
+      background: linear-gradient(
+        145deg,
+        rgba(var(--glass-bg-rgb), calc(var(--glass-alpha) + 0.08)) 0%,
+        rgba(var(--glass-bg-rgb), var(--glass-alpha)) 100%
+      );
+      backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.14),
+        inset 0 1px 0 0 var(--glass-highlight);
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .cos-glass-elevated {
+      background: rgba(var(--glass-elevated-rgb), var(--glass-elevated-alpha));
+      backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(175%);
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(175%);
+      border: 1px solid var(--glass-border);
+    }
+
+    /* Карточка Hero-виджета (живой статус) */
+    .cos-hero-glass {
+      background: linear-gradient(
+        135deg,
+        rgba(var(--accent-rgb), 0.28) 0%,
+        rgba(var(--glass-bg-rgb), calc(var(--glass-alpha) + 0.18)) 55%,
+        rgba(var(--accent-secondary-rgb), 0.24) 100%
+      );
+      backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(200%);
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(200%);
+      border: 1px solid rgba(var(--accent-rgb), 0.42);
+      box-shadow:
+        0 16px 40px -10px rgba(var(--accent-rgb), 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.26);
+    }
+
+    /* Акцентные элементы */
+    .accent-bg {
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 1), rgba(var(--accent-secondary-rgb), 0.92));
+    }
+    .accent-soft-bg {
+      background-color: rgba(var(--accent-rgb), 0.16);
+    }
+    .accent-text {
+      color: var(--accent-hex);
+    }
+    .accent-border {
+      border-color: rgba(var(--accent-rgb), 0.45);
+    }
+    .active-lesson-card {
+      border-color: rgba(var(--accent-rgb), 0.75) !important;
+      background: linear-gradient(
+        135deg,
+        rgba(var(--accent-rgb), 0.22) 0%,
+        rgba(var(--glass-bg-rgb), calc(var(--glass-alpha) + 0.1)) 100%
+      ) !important;
+      box-shadow:
+        0 10px 28px -6px rgba(var(--accent-rgb), 0.32),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.25) !important;
+    }
+
+    /* Кастомные ползунки в стиле ColorOS */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.22);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-hex);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(var(--accent-rgb), 0.35);
+      border-radius: 9999px;
+    }
+
+    .pulse-dot {
+      animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.28); }
+    }
+    .card-enter {
+      animation: fadeSlideUp 0.24s ease-out forwards;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Контейнер изменяемого размера виджета */
+    #widget-frame {
+      position: relative;
+      margin-left: auto;
+      margin-right: auto;
+      transition: width 0.22s ease, max-height 0.22s ease, border-radius 0.22s ease;
+    }
+    #widget-frame.is-resizing {
+      transition: none !important;
+      user-select: none;
+    }
+    #widget-frame.is-framed {
+      border-radius: 32px;
+      border: 1px solid var(--glass-border);
+      background: rgba(var(--glass-bg-rgb), 0.22);
+      backdrop-filter: blur(calc(var(--glass-blur) * 0.65)) saturate(165%);
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.65)) saturate(165%);
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.35), inset 0 1px 0 0 var(--glass-highlight);
+    }
+    #widget-scroll-body {
+      zoom: var(--widget-scale);
+    }
+    /* Угловая ручка изменения размера (мышь + тач) */
+    #resize-handle {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 32px;
+      height: 32px;
+      z-index: 30;
+      cursor: nwse-resize;
+      touch-action: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 6px;
+      border-radius: 14px;
+      opacity: 0.65;
+      transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+    #resize-handle:hover,
+    #resize-handle:active {
+      opacity: 1;
+      transform: scale(1.08);
+      background-color: rgba(var(--accent-rgb), 0.2);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-500/30">
+
+  <!-- Фоновый слой ColorOS 17 с динамическими пятнами и поддержкой обоев -->
+  <div id="ambient-backdrop">
+    <div id="wallpaper-tint" class="absolute inset-0 transition-opacity duration-300 opacity-0 bg-black/45 dark:bg-black/55"></div>
+    <div id="blob-layer">
+      <div class="ambient-blob blob-1"></div>
+      <div class="ambient-blob blob-2"></div>
+      <div class="ambient-blob blob-3"></div>
+    </div>
+  </div>
+
+  <!-- Внешняя обёртка для центрирования и отступов -->
+  <div id="viewport-wrapper" class="min-h-screen flex flex-col justify-start items-center px-2 sm:px-4 py-3 sm:py-5">
+
+    <!-- Основной контейнер виджета с изменяемым размером -->
+    <div id="widget-frame" class="w-full max-w-xl">
+
+      <!-- Живой индикатор размеров при перетаскивании угла -->
+      <div id="resize-pill" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full cos-glass accent-border text-xs font-extrabold tabular-nums shadow-2xl">
+        410 × 640 px
+      </div>
+
+      <!-- Прокручиваемое тело виджета -->
+      <div id="widget-scroll-body" class="overflow-y-auto overflow-x-hidden px-3 sm:px-5 py-4 sm:py-5 pb-10">
+
+        <!-- ===================================================================
+             1. СВЁРНУТЫЙ РЕЖИМ (ФОКУС-КАРТОЧКА ДЛЯ ЭКРАНА 5×6)
+             Показывает крупным планом текущий урок или следующий на перемене
+        =================================================================== -->
+        <section id="collapsed-focus-view" class="hidden card-enter">
+          <div onclick="toggleCollapsed(false)" role="button" tabindex="0"
+            title="Нажмите, чтобы развернуть полное расписание"
+            class="relative overflow-hidden rounded-[30px] cos-hero-glass p-4 sm:p-5 cursor-pointer select-none active:scale-[0.985] transition-transform">
+
+            <!-- Верхняя строка: бейдж статуса + кнопки настройки и разворачивания -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full cos-glass-elevated min-w-0">
+                <span id="focus-status-dot" class="w-2.5 h-2.5 shrink-0 rounded-full bg-emerald-400 pulse-dot"></span>
+                <span id="focus-badge" class="text-[11px] font-extrabold uppercase tracking-wider accent-text truncate">
+                  СЕЙЧАС • 1 УРОК
+                </span>
+              </div>
+
+              <!-- Кнопки быстрого доступа (не раскрывают карточку по stopPropagation) -->
+              <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                <button onclick="toggleThemeStudio(true)" title="Размер 5×6 и тема"
+                  class="p-2 rounded-xl cos-glass-elevated hover:scale-105 active:scale-95 transition">
+                  <svg class="w-4 h-4 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                  </svg>
+                </button>
+                <button onclick="toggleCollapsed(false)" title="Развернуть расписание"
+                  class="p-2 rounded-xl accent-bg text-white shadow-md hover:scale-105 active:scale-95 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Центральный крупный план: Предмет + Крупный кабинет и обратный отсчёт -->
+            <div class="flex items-end justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div id="focus-lesson-meta" class="text-xs font-bold opacity-75 mb-0.5 tabular-nums">
+                  10 «Б» • 08:00 – 08:40
+                </div>
+                <h2 id="focus-subject" class="text-2xl sm:text-3xl font-black tracking-tight leading-tight line-clamp-2">
+                  Математика
+                </h2>
+              </div>
+
+              <!-- Крупная плашка кабинета -->
+              <div class="shrink-0 flex flex-col items-end">
+                <span class="text-[10px] font-bold uppercase tracking-wider opacity-70 mb-0.5">Кабинет</span>
+                <div id="focus-room" class="px-3.5 py-1.5 rounded-2xl accent-bg text-white text-xl sm:text-2xl font-black tracking-tight shadow-lg tabular-nums"
+                     style="box-shadow: 0 8px 20px -4px rgba(var(--accent-rgb), 0.5);">
+                  210
+                </div>
+              </div>
+            </div>
+
+            <!-- Нижний блок: крупный таймер обратного отсчёта и прогресс -->
+            <div class="mt-3.5 pt-3 border-t border-white/15 flex items-center justify-between gap-3">
+              <div>
+                <div id="focus-timer-caption" class="text-[10px] font-bold uppercase tracking-wider opacity-70">
+                  До конца урока
+                </div>
+                <div id="focus-countdown" class="text-xl sm:text-2xl font-black tabular-nums accent-text leading-none mt-0.5">
+                  18:42
+                </div>
+              </div>
+
+              <div class="text-right">
+                <div id="focus-clock" class="text-sm font-extrabold tabular-nums opacity-85">
+                  08:21
+                </div>
+                <div class="text-[10px] font-semibold opacity-65 mt-0.5">
+                  Тапни, чтобы раскрыть
+                </div>
+              </div>
+            </div>
+
+            <!-- Прогресс-бар урока или перемены -->
+            <div id="focus-progress-wrap" class="mt-2.5 hidden">
+              <div class="w-full h-2 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden">
+                <div id="focus-progress-bar" class="h-full rounded-full accent-bg transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             2. РАЗВЁРНУТЫЙ РЕЖИМ (ПОЛНОЕ РАСПИСАНИЕ ДНЯ)
+        =================================================================== -->
+        <div id="expanded-full-view">
+          <!-- Верхняя панель: заголовок класса, дата и кнопки управления -->
+          <header id="widget-header" class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 shrink-0 rounded-2xl accent-bg flex items-center justify-center text-white font-extrabold text-lg shadow-lg"
+                   style="box-shadow: 0 8px 20px -4px rgba(var(--accent-rgb), 0.45);">
+                10Б
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h1 class="text-lg sm:text-xl font-bold tracking-tight truncate">Расписание</h1>
+                  <span id="preset-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full accent-soft-bg accent-text shrink-0">
+                    Сетка 5×6
+                  </span>
+                </div>
+                <p id="current-date-label" class="text-xs opacity-70 truncate">Загрузка даты...</p>
+              </div>
+            </div>
+
+            <!-- Кнопки управления: Свернуть в фокус, Палитра/Сетка 5x6, Компактность, Править -->
+            <div class="flex items-center gap-1.5 shrink-0">
+              <!-- Кнопка сворачивания в крупный фокус-виджет -->
+              <button id="btn-collapse-widget" onclick="toggleCollapsed(true)" title="Свернуть в крупную карточку текущего/следующего урока"
+                class="p-2.5 rounded-2xl cos-glass hover:scale-[1.03] active:scale-95 transition">
+                <svg class="w-4 h-4 accent-text" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/>
+                </svg>
+              </button>
+
+              <!-- Кнопка настроек темы, сетки 5x6 и размытия ColorOS 17 -->
+              <button id="btn-theme-studio" onclick="toggleThemeStudio()" title="Сетка 5×6, цвет темы и размытие ColorOS 17"
+                class="p-2.5 rounded-2xl cos-glass hover:scale-[1.03] active:scale-95 transition">
+                <svg class="w-4 h-4 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                </svg>
+              </button>
+
+              <!-- Компактный / полный вид строк -->
+              <button id="btn-compact" onclick="toggleCompact()" title="Компактные / подробные строки уроков"
+                class="p-2.5 rounded-2xl cos-glass hover:scale-[1.03] active:scale-95 transition">
+                <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+                </svg>
+              </button>
+
+              <!-- Кнопка режима редактирования -->
+              <button id="btn-edit-mode" onclick="toggleEditMode()"
+                class="flex items-center gap-1.5 px-3 py-2.5 rounded-2xl cos-glass text-xs font-semibold hover:scale-[1.03] active:scale-95 transition">
+                <svg class="w-4 h-4 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                <span id="edit-btn-text">Править</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Живая карточка статуса (ColorOS 17 Acrylic Hero Widget) -->
+          <section id="live-widget" class="relative overflow-hidden rounded-[28px] cos-hero-glass p-4 sm:p-5 mb-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                  <span id="live-status-badge" class="text-[11px] font-bold uppercase tracking-wider accent-text">
+                    Сейчас
+                  </span>
+                </div>
+                <h2 id="live-title" class="text-base sm:text-lg font-bold truncate">
+                  Загрузка статуса...
+                </h2>
+                <p id="live-subtitle" class="text-xs opacity-80 truncate">
+                  Проверяем звонки 10 «Б»
+                </p>
+              </div>
+
+              <!-- Текущее время и обратный отсчёт -->
+              <div class="text-right shrink-0">
+                <div id="live-clock" class="text-xl sm:text-2xl font-extrabold tabular-nums tracking-tight">
+                  00:00:00
+                </div>
+                <div id="live-countdown" class="mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-xl accent-soft-bg accent-text text-xs font-bold tabular-nums">
+                  --:--
+                </div>
+              </div>
+            </div>
+
+            <!-- Прогресс-бар текущего урока или перемены -->
+            <div id="live-progress-wrap" class="mt-3.5 hidden">
+              <div class="flex justify-between text-[11px] opacity-70 mb-1 tabular-nums">
+                <span id="live-start-time">08:00</span>
+                <span id="live-percent">0%</span>
+                <span id="live-end-time">08:40</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden">
+                <div id="live-progress-bar" class="h-full rounded-full accent-bg transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Выбор дня недели (Пн - Сб) -->
+          <nav id="day-nav" aria-label="Дни недели" class="grid grid-cols-6 gap-1.5 p-1.5 rounded-2xl cos-glass mb-4">
+            <div id="day-tabs" class="contents"></div>
+          </nav>
+
+          <!-- Панель инструментов режима редактирования -->
+          <section id="edit-toolbar" class="hidden mb-4 p-3.5 rounded-3xl cos-glass accent-border space-y-3 card-enter">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-semibold accent-text flex items-center gap-1.5">
+                <span>✏️ Режим редактирования: жми на любое поле для правки</span>
+              </div>
+              <button onclick="addLesson()" class="px-3 py-1.5 rounded-xl accent-bg text-white text-xs font-semibold transition active:scale-95 shadow-sm">
+                + Добавить урок
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-white/10">
+              <button onclick="openJsonModal('export')" class="px-3 py-1.5 rounded-xl cos-glass-elevated text-xs font-semibold transition hover:opacity-90">
+                📤 Экспорт JSON
+              </button>
+              <button onclick="openJsonModal('import')" class="px-3 py-1.5 rounded-xl cos-glass-elevated text-xs font-semibold transition hover:opacity-90">
+                📥 Импорт JSON
+              </button>
+              <button onclick="resetToDefault()" class="ml-auto px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 dark:text-rose-300 text-xs font-semibold transition">
+                ↺ Сбросить к базовому
+              </button>
+            </div>
+          </section>
+
+          <!-- Заголовок выбранного дня и сводка -->
+          <div id="day-header-row" class="flex items-center justify-between px-1 mb-2.5">
+            <div class="flex items-center gap-2">
+              <h3 id="selected-day-title" class="text-sm font-bold uppercase tracking-wider opacity-85">
+                Понедельник
+              </h3>
+              <span id="today-pill" class="hidden text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300">
+                Сегодня
+              </span>
+            </div>
+            <span id="day-summary" class="text-xs opacity-70 tabular-nums">
+              7 уроков • 08:00–14:05
+            </span>
+          </div>
+
+          <!-- Список карточек уроков -->
+          <main id="lessons-container" class="space-y-2.5">
+            <!-- Карточки рендерятся динамически -->
+          </main>
+
+          <!-- Нижняя панель быстрого доступа -->
+          <footer id="widget-footer" class="mt-6 pt-4 border-t border-slate-400/20 flex flex-wrap items-center justify-between gap-2 text-xs opacity-75">
+            <span>ColorOS 17 • Сетка 5×6</span>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleCollapsed(true)" class="hover:opacity-100 accent-text font-semibold underline underline-offset-4">
+                Свернуть виджет
+              </button>
+              <span>•</span>
+              <button onclick="openJsonModal('export')" class="hover:opacity-100 accent-text font-semibold underline underline-offset-4">
+                JSON
+              </button>
+              <span>•</span>
+              <button onclick="openBellsModal()" class="hover:opacity-100 accent-text font-semibold underline underline-offset-4">
+                Звонки
+              </button>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- Интерактивная ручка изменения размера в правом нижнем углу (мышь + тач) -->
+      <div id="resize-handle" title="Потяните, чтобы изменить размер виджета" aria-label="Изменить размер виджета">
+        <svg class="w-4 h-4 accent-text" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M14 6L6 14" />
+          <path d="M14 11L11 14" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальная шторка настроек ColorOS 17 (Сетка 5×6, Свёрнутый режим, Цвет, Размытие и Обои) -->
+  <div id="theme-studio-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-t-[32px] sm:rounded-[32px] cos-glass p-5 sm:p-6 shadow-2xl space-y-5 card-enter">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold">Студия виджета • Сетка 5×6</h3>
+          <p class="text-xs opacity-70">Настрой размеры под рабочий стол 5×6, свёрнутый вид и стекло ColorOS 17</p>
+        </div>
+        <button onclick="toggleThemeStudio(false)" class="p-2 rounded-2xl cos-glass-elevated hover:opacity-80 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 1. Размер и формат виджета под сетку 5×6 -->
+      <div class="space-y-3 p-3.5 rounded-2xl cos-glass-elevated">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold uppercase tracking-wider opacity-80">📐 Сетка рабочего стола 5×6</label>
+          <button onclick="resetWidgetSize()" class="text-[11px] font-bold accent-text hover:underline">
+            Сбросить размер
+          </button>
+        </div>
+
+        <!-- Быстрые пресеты сетки 5x6 -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <button onclick="applySizePreset('3x2')" id="size-preset-3x2" class="p-2.5 rounded-xl cos-glass text-left transition hover:scale-[1.02]">
+            <div class="text-xs font-extrabold">Фокус 3×2</div>
+            <div class="text-[10px] opacity-70">Свёрнутый • ~255×235</div>
+          </button>
+          <button onclick="applySizePreset('5x2')" id="size-preset-5x2" class="p-2.5 rounded-xl cos-glass text-left transition hover:scale-[1.02]">
+            <div class="text-xs font-extrabold">Полоса 5×2</div>
+            <div class="text-[10px] opacity-70">Свёрнутый • ~410×230</div>
+          </button>
+          <button onclick="applySizePreset('5x3')" id="size-preset-5x3" class="p-2.5 rounded-xl cos-glass text-left transition hover:scale-[1.02]">
+            <div class="text-xs font-extrabold">Карточка 5×3</div>
+            <div class="text-[10px] opacity-70">Крупный • ~410×335</div>
+          </button>
+          <button onclick="applySizePreset('5x4')" id="size-preset-5x4" class="p-2.5 rounded-xl cos-glass text-left transition hover:scale-[1.02]">
+            <div class="text-xs font-extrabold">Список 5×4</div>
+            <div class="text-[10px] opacity-70">Полный • ~410×510</div>
+          </button>
+          <button onclick="applySizePreset('5x6')" id="size-preset-5x6" class="p-2.5 rounded-xl cos-glass text-left transition hover:scale-[1.02]">
+            <div class="text-xs font-extrabold">Макси 5×6</div>
+            <div class="text-[10px] opacity-70">Весь экран • ~410×760</div>
+          </button>
+          <button onclick="applySizePreset('full')" id="size-preset-full" class="p-2.5 rounded-xl cos-glass text-left transition hover:scale-[1.02]">
+            <div class="text-xs font-extrabold">Авто-ширина</div>
+            <div class="text-[10px] opacity-70">Адаптивный 100%</div>
+          </button>
+        </div>
+
+        <!-- Переключатель свёрнутого состояния -->
+        <div class="flex items-center justify-between pt-2 border-t border-white/10">
+          <div>
+            <div class="text-xs font-bold">Свёрнутый вид (только 1 урок крупно)</div>
+            <div class="text-[10px] opacity-70">На перемене показывает следующий урок, во время урока — текущий</div>
+          </div>
+          <button onclick="toggleCollapsed()" id="studio-collapse-toggle"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold accent-bg text-white shadow-sm transition">
+            Вкл / Выкл
+          </button>
+        </div>
+
+        <!-- Ползунок ширины -->
+        <div class="space-y-1 pt-1">
+          <div class="flex justify-between text-xs font-semibold">
+            <span>Ширина виджета (колонки 1–5)</span>
+            <span id="width-val-label" class="tabular-nums accent-text">Авто (100%)</span>
+          </div>
+          <input type="range" id="slider-width" min="230" max="820" step="10" value="820" oninput="onSizeSliderInput()" class="w-full" />
+        </div>
+
+        <!-- Ползунок максимальной высоты -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-semibold">
+            <span>Высота виджета (ряды 1–6)</span>
+            <span id="height-val-label" class="tabular-nums accent-text">Без ограничений</span>
+          </div>
+          <input type="range" id="slider-height" min="200" max="920" step="10" value="920" oninput="onSizeSliderInput()" class="w-full" />
+        </div>
+
+        <!-- Ползунок масштаба интерфейса -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-semibold">
+            <span>Масштаб интерфейса и шрифтов</span>
+            <span id="scale-val-label" class="tabular-nums accent-text">100%</span>
+          </div>
+          <input type="range" id="slider-scale" min="80" max="125" step="5" value="100" oninput="onScaleSliderInput()" class="w-full" />
+        </div>
+      </div>
+
+      <!-- 2. Режим темы: Светлая / Тёмная / Авто -->
+      <div class="space-y-2">
+        <label class="text-xs font-bold uppercase tracking-wider opacity-75">Режим оформления</label>
+        <div class="grid grid-cols-3 gap-2 p-1 rounded-2xl cos-glass-elevated">
+          <button onclick="setThemeMode('light')" id="mode-btn-light" class="py-2 rounded-xl text-xs font-semibold transition">
+            ☀️ Светлая
+          </button>
+          <button onclick="setThemeMode('dark')" id="mode-btn-dark" class="py-2 rounded-xl text-xs font-semibold transition">
+            🌙 Тёмная
+          </button>
+          <button onclick="setThemeMode('auto')" id="mode-btn-auto" class="py-2 rounded-xl text-xs font-semibold transition">
+            📱 Авто
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Акцентный цвет (ColorOS / Material You) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold uppercase tracking-wider opacity-75">Акцентный цвет</label>
+          <span id="accent-hex-label" class="text-xs font-mono opacity-75">#3B82F6</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="accent-presets" class="flex flex-wrap items-center gap-2"></div>
+
+          <label title="Свой цвет" class="relative w-9 h-9 rounded-full cos-glass-elevated flex items-center justify-center cursor-pointer overflow-hidden border border-white/25 hover:scale-105 transition">
+            <input type="color" id="custom-color-picker" value="#3B82F6" oninput="setAccentColor(this.value)"
+              class="absolute inset-0 opacity-0 w-full h-full cursor-pointer" />
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+          </label>
+        </div>
+      </div>
+
+      <!-- 4. Настройка акрилового стекла (Размытие и Прозрачность) -->
+      <div class="space-y-3 p-3.5 rounded-2xl cos-glass-elevated">
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-semibold">
+            <span>Интенсивность размытия (Blur)</span>
+            <span id="blur-val-label" class="tabular-nums accent-text">28px</span>
+          </div>
+          <input type="range" id="slider-blur" min="0" max="48" step="2" value="28" oninput="updateGlassSettings()" class="w-full" />
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-semibold">
+            <span>Плотность матового стекла</span>
+            <span id="opacity-val-label" class="tabular-nums accent-text">56%</span>
+          </div>
+          <input type="range" id="slider-opacity" min="18" max="92" step="2" value="56" oninput="updateGlassSettings()" class="w-full" />
+        </div>
+      </div>
+
+      <!-- 5. Фон для проверки эффекта стекла -->
+      <div class="space-y-2">
+        <label class="text-xs font-bold uppercase tracking-wider opacity-75">Фон под стеклом</label>
+        <div class="grid grid-cols-4 gap-2">
+          <button onclick="setBackdropPreset('mesh')" id="bg-btn-mesh" class="p-2 rounded-xl cos-glass-elevated text-[11px] font-semibold text-center transition">
+            Светящийся
+          </button>
+          <button onclick="setBackdropPreset('aurora')" id="bg-btn-aurora" class="p-2 rounded-xl cos-glass-elevated text-[11px] font-semibold text-center transition">
+            Аврора
+          </button>
+          <button onclick="setBackdropPreset('sunset')" id="bg-btn-sunset" class="p-2 rounded-xl cos-glass-elevated text-[11px] font-semibold text-center transition">
+            Закат
+          </button>
+          <label class="p-2 rounded-xl cos-glass-elevated text-[11px] font-semibold text-center cursor-pointer hover:opacity-85 transition flex items-center justify-center gap-1">
+            <span>🖼️ Обои</span>
+            <input type="file" accept="image/*" onchange="handleWallpaperUpload(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-white/10">
+        <button onclick="resetAppearance()" class="text-xs font-semibold opacity-70 hover:opacity-100">
+          Сбросить стиль
+        </button>
+        <button onclick="toggleThemeStudio(false)" class="px-5 py-2 rounded-2xl accent-bg text-white text-xs font-bold shadow-md">
+          Готово
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно JSON Экспорт / Импорт -->
+  <div id="json-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-[28px] cos-glass p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="json-modal-title" class="text-base font-bold">JSON расписания</h3>
+        <button onclick="closeJsonModal()" class="p-1.5 rounded-xl cos-glass-elevated hover:opacity-80">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p id="json-modal-desc" class="text-xs opacity-75">
+        Скопируй этот JSON и отправь в чат с просьбой внести замену — потом просто вставь обновлённый код сюда.
+      </p>
+      <textarea id="json-textarea" rows="10" spellcheck="false"
+        class="w-full rounded-2xl cos-glass-elevated p-3 font-mono text-xs focus:outline-none"></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeJsonModal()" class="px-4 py-2 rounded-xl text-xs font-semibold cos-glass-elevated">
+          Закрыть
+        </button>
+        <button id="json-action-btn" onclick="handleJsonAction()" class="px-4 py-2 rounded-xl accent-bg text-white text-xs font-semibold shadow-md">
+          Скопировать JSON
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно полной сетки звонков -->
+  <div id="bells-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-[28px] cos-glass p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">Расписание звонков (2026–2027)</h3>
+        <button onclick="closeBellsModal()" class="p-1.5 rounded-xl cos-glass-elevated hover:opacity-80">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="bells-overview-content" class="space-y-3 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление (Toast) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div id="toast-text" class="px-4 py-2.5 rounded-2xl cos-glass text-xs font-bold shadow-xl">
+      Сохранено
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Виджет расписания 10 «Б» (2026–2027) в стиле ColorOS 17 с поддержкой сетки 5×6
+     * и свёрнутого фокус-режима (текущий урок во время пары / следующий урок на перемене).
+     */
+    const STORAGE_KEY = 'schedule_10b_2026_2027_v1';
+    const PREFS_KEY = 'schedule_10b_prefs_cos17_5x6_v3';
+
+    const ACCENT_PRESETS = [
+      { name: 'Океан', hex: '#3B82F6' },
+      { name: 'Изумруд', hex: '#10B981' },
+      { name: 'Фиолетовый', hex: '#8B5CF6' },
+      { name: 'Мандарин', hex: '#F97316' },
+      { name: 'Малиновый', hex: '#EC4899' },
+      { name: 'Графит', hex: '#64748B' }
+    ];
+
+    const DEFAULT_PREFS = {
+      themeMode: 'auto', // 'light' | 'dark' | 'auto'
+      accentHex: '#3B82F6',
+      blurPx: 28,
+      glassOpacity: 56,
+      backdropType: 'mesh', // 'mesh' | 'aurora' | 'sunset' | 'custom'
+      customWallpaper: '',
+      compact: false,
+      collapsed: false,   // свёрнутый фокус-режим (1 крупный урок)
+      sizePreset: 'full', // '3x2' | '5x2' | '5x3' | '5x4' | '5x6' | 'full' | 'custom'
+      widgetWidth: null,
+      widgetHeight: null,
+      widgetScale: 100
+    };
+
+    // Пресеты размеров под сетку рабочего стола 5×6 (5 колонок × 6 рядов)
+    const SIZE_PRESETS = {
+      '3x2': { width: 255, height: 245, scale: 85, collapsed: true, label: 'Сетка 3×2' },
+      '5x2': { width: 410, height: 245, scale: 95, collapsed: true, label: 'Сетка 5×2' },
+      '5x3': { width: 410, height: 345, scale: 100, collapsed: true, label: 'Сетка 5×3' },
+      '5x4': { width: 410, height: 520, scale: 95, collapsed: false, label: 'Сетка 5×4' },
+      '5x6': { width: 410, height: 760, scale: 100, collapsed: false, label: 'Сетка 5×6' },
+      'full': { width: null, height: null, scale: 100, collapsed: false, label: 'Сетка 5×6' }
+    };
+
+    const DEFAULT_DATA = {
+      className: '10 «Б»',
+      academicYear: '2026-2027',
+      days: {
+        mon: {
+          short: 'Пн',
+          name: 'Понедельник',
+          lessons: [
+            { num: '1', subject: 'Разговоры о важном', room: '209', start: '08:00', end: '08:40', breakAfter: 15 },
+            { num: '2', subject: 'История', room: '209', start: '08:55', end: '09:35', breakAfter: 15 },
+            { num: '3', subject: 'Обществознание', room: '209', start: '09:50', end: '10:30', breakAfter: 15 },
+            { num: '4', subject: 'Физика', room: '304', start: '10:45', end: '11:25', breakAfter: 15 },
+            { num: '5', subject: 'Русский язык', room: '309', start: '11:40', end: '12:20', breakAfter: 15 },
+            { num: '6', subject: 'Математика', room: '210', start: '12:35', end: '13:15', breakAfter: 10 },
+            { num: '7', subject: 'Математика', room: '210', start: '13:25', end: '14:05', breakAfter: 0 }
+          ]
+        },
+        tue: {
+          short: 'Вт',
+          name: 'Вторник',
+          lessons: [
+            { num: '1', subject: 'Физика', room: '304', start: '08:00', end: '08:40', breakAfter: 15 },
+            { num: '2', subject: 'Литература', room: '309', start: '08:55', end: '09:35', breakAfter: 15 },
+            { num: '3', subject: 'Биология', room: '204', start: '09:50', end: '10:30', breakAfter: 15 },
+            { num: '4', subject: 'Математика', room: '210', start: '10:45', end: '11:25', breakAfter: 15 },
+            { num: '5', subject: 'История', room: '209', start: '11:40', end: '12:20', breakAfter: 15 },
+            { num: '6', subject: 'Английский язык', room: '1/3', start: '12:35', end: '13:15', breakAfter: 10 },
+            { num: '7', subject: 'Математика', room: '210', start: '13:25', end: '14:05', breakAfter: 0 }
+          ]
+        },
+        wed: {
+          short: 'Ср',
+          name: 'Среда',
+          lessons: [
+            { num: '0', subject: 'Урок Мужества', room: '—', start: '08:00', end: '08:20', breakAfter: 10 },
+            { num: '1', subject: 'Математика', room: '210', start: '08:30', end: '09:10', breakAfter: 10 },
+            { num: '2', subject: 'Математика', room: '210', start: '09:20', end: '10:00', breakAfter: 10 },
+            { num: '3', subject: 'Финансовая грамотность', room: '307', start: '10:10', end: '10:50', breakAfter: 10 },
+            { num: '4', subject: 'Обществознание', room: '209', start: '11:00', end: '11:40', breakAfter: 10 },
+            { num: '5', subject: 'Физическая культура', room: 'б/з', start: '11:50', end: '12:30', breakAfter: 10 },
+            { num: '6', subject: 'Русское правописание', room: '309', start: '12:40', end: '13:20', breakAfter: 5 },
+            { num: '7', subject: 'География', room: '208', start: '13:25', end: '14:05', breakAfter: 0 }
+          ]
+        },
+        thu: {
+          short: 'Чт',
+          name: 'Четверг',
+          lessons: [
+            { num: '1', subject: 'Физическая культура', room: 'б/з', start: '08:00', end: '08:40', breakAfter: 15 },
+            { num: '2', subject: 'Английский язык', room: '1/3', start: '08:55', end: '09:35', breakAfter: 15 },
+            { num: '3', subject: 'Русский язык', room: '309', start: '09:50', end: '10:30', breakAfter: 15 },
+            { num: '4', subject: 'Литература', room: '309', start: '10:45', end: '11:25', breakAfter: 15 },
+            { num: '5', subject: 'История', room: '209', start: '11:40', end: '12:20', breakAfter: 15 },
+            { num: '6', subject: 'Обществознание', room: '209', start: '12:35', end: '13:15', breakAfter: 10 },
+            { num: '7', subject: 'Россия - мои горизонты', room: '209', start: '13:25', end: '14:05', breakAfter: 0 }
+          ]
+        },
+        fri: {
+          short: 'Пт',
+          name: 'Пятница',
+          lessons: [
+            { num: '1', subject: 'Литература', room: '309', start: '08:00', end: '08:40', breakAfter: 15 },
+            { num: '2', subject: 'Математика', room: '210', start: '08:55', end: '09:35', breakAfter: 15 },
+            { num: '3', subject: 'Математика', room: '210', start: '09:50', end: '10:30', breakAfter: 15 },
+            { num: '4', subject: 'История', room: '209', start: '10:45', end: '11:25', breakAfter: 15 },
+            { num: '5', subject: 'ОБЗР', room: '21', start: '11:40', end: '12:20', breakAfter: 15 },
+            { num: '6', subject: 'Химия', room: '202', start: '12:35', end: '13:15', breakAfter: 0 }
+          ]
+        },
+        sat: {
+          short: 'Сб',
+          name: 'Суббота',
+          lessons: [
+            { num: '1', subject: 'Обществознание', room: '209', start: '08:00', end: '08:40', breakAfter: 5 },
+            { num: '2', subject: 'Английский язык / информатика', room: '3/312', start: '08:45', end: '09:25', breakAfter: 10 },
+            { num: '3', subject: 'Индивидуальный проект', room: '20', start: '09:35', end: '10:15', breakAfter: 10 },
+            { num: '4', subject: 'Английский язык / информатика', room: '1/312', start: '10:25', end: '11:05', breakAfter: 10 },
+            { num: '5', subject: 'Физическая культура', room: 'б/з', start: '11:15', end: '11:55', breakAfter: 0 }
+          ]
+        }
+      }
+    };
+
+    const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    const JS_DAY_TO_KEY = { 1: 'mon', 2: 'tue', 3: 'wed', 4: 'thu', 5: 'fri', 6: 'sat' };
+
+    let scheduleData = loadScheduleData();
+    let prefs = loadPrefs();
+    let selectedDay = getInitialDayKey();
+    let isEditMode = false;
+    let jsonModalMode = 'export';
+    let confirmResetPending = false;
+
+    function loadScheduleData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.days) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveScheduleData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(scheduleData));
+      } catch (e) {
+        showToast('Ошибка сохранения в память браузера');
+      }
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        if (raw) return { ...DEFAULT_PREFS, ...JSON.parse(raw) };
+      } catch (e) {}
+      return { ...DEFAULT_PREFS };
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+      } catch (e) {
+        showToast('Не удалось сохранить настройки (возможно, фото слишком большое)');
+      }
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function getSecondaryRgb(r, g, b) {
+      return {
+        r: Math.min(255, Math.max(0, Math.round(r * 0.72 + b * 0.35))),
+        g: Math.min(255, Math.max(0, Math.round(g * 0.85 + 28))),
+        b: Math.min(255, Math.max(0, Math.round(b * 0.92 + r * 0.25)))
+      };
+    }
+
+    function applyAppearance() {
+      const root = document.documentElement;
+      const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = prefs.themeMode === 'dark' || (prefs.themeMode === 'auto' && systemDark);
+
+      if (isDark) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+
+      const { r, g, b } = hexToRgb(prefs.accentHex);
+      const sec = getSecondaryRgb(r, g, b);
+      root.style.setProperty('--accent-hex', prefs.accentHex);
+      root.style.setProperty('--accent-rgb', `${r}, ${g}, ${b}`);
+      root.style.setProperty('--accent-secondary-rgb', `${sec.r}, ${sec.g}, ${sec.b}`);
+
+      const alpha = (prefs.glassOpacity / 100).toFixed(2);
+      const elevatedAlpha = Math.min(0.96, (prefs.glassOpacity / 100) + 0.14).toFixed(2);
+      root.style.setProperty('--glass-blur', `${prefs.blurPx}px`);
+      root.style.setProperty('--glass-alpha', alpha);
+      root.style.setProperty('--glass-elevated-alpha', elevatedAlpha);
+
+      const backdrop = document.getElementById('ambient-backdrop');
+      const blobLayer = document.getElementById('blob-layer');
+      const tintLayer = document.getElementById('wallpaper-tint');
+
+      if (prefs.backdropType === 'custom' && prefs.customWallpaper) {
+        backdrop.style.backgroundImage = `url("${prefs.customWallpaper}")`;
+        blobLayer.style.opacity = '0.25';
+        tintLayer.classList.remove('opacity-0');
+        tintLayer.classList.add('opacity-100');
+      } else {
+        tintLayer.classList.add('opacity-0');
+        tintLayer.classList.remove('opacity-100');
+        blobLayer.style.opacity = '1';
+
+        if (prefs.backdropType === 'aurora') {
+          backdrop.style.backgroundImage = isDark
+            ? 'radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.35) 0px, transparent 55%), radial-gradient(at 85% 25%, rgba(59, 130, 246, 0.35) 0px, transparent 55%), radial-gradient(at 50% 85%, rgba(139, 92, 246, 0.3) 0px, transparent 60%)'
+            : 'radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.28) 0px, transparent 55%), radial-gradient(at 85% 25%, rgba(59, 130, 246, 0.28) 0px, transparent 55%), radial-gradient(at 50% 85%, rgba(139, 92, 246, 0.24) 0px, transparent 60%)';
+        } else if (prefs.backdropType === 'sunset') {
+          backdrop.style.backgroundImage = isDark
+            ? 'radial-gradient(at 20% 20%, rgba(249, 115, 22, 0.35) 0px, transparent 55%), radial-gradient(at 80% 30%, rgba(236, 72, 153, 0.34) 0px, transparent 55%), radial-gradient(at 45% 85%, rgba(124, 58, 237, 0.28) 0px, transparent 60%)'
+            : 'radial-gradient(at 20% 20%, rgba(251, 146, 60, 0.32) 0px, transparent 55%), radial-gradient(at 80% 30%, rgba(244, 114, 182, 0.3) 0px, transparent 55%), radial-gradient(at 45% 85%, rgba(167, 139, 250, 0.25) 0px, transparent 60%)';
+        } else {
+          backdrop.style.backgroundImage = 'none';
+        }
+      }
+
+      applyWidgetDimensions();
+      syncThemeStudioUI();
+    }
+
+    /**
+     * Переключение между свёрнутой крупной карточкой (1 урок) и полным расписанием
+     */
+    function toggleCollapsed(forceState) {
+      prefs.collapsed = typeof forceState === 'boolean' ? forceState : !prefs.collapsed;
+      if (prefs.collapsed && isEditMode) {
+        isEditMode = false;
+        document.getElementById('edit-toolbar').classList.add('hidden');
+        document.getElementById('edit-btn-text').textContent = 'Править';
+        document.getElementById('btn-edit-mode').classList.remove('accent-border');
+      }
+      savePrefs();
+      applyWidgetDimensions();
+      updateLiveClockAndStatus();
+      syncThemeStudioUI();
+      showToast(prefs.collapsed ? 'Свёрнуто: крупный план урока' : 'Развёрнуто: расписание дня');
+    }
+
+    /**
+     * Применяет габариты сетки 5×6, масштаб и переключает видимость свёрнутой/развёрнутой вьюхи
+     */
+    function applyWidgetDimensions() {
+      const frame = document.getElementById('widget-frame');
+      const scrollBody = document.getElementById('widget-scroll-body');
+      const collapsedView = document.getElementById('collapsed-focus-view');
+      const expandedView = document.getElementById('expanded-full-view');
+      const presetBadge = document.getElementById('preset-badge');
+
+      const w = prefs.widgetWidth;
+      const h = prefs.widgetHeight;
+      const scale = (prefs.widgetScale || 100) / 100;
+
+      document.documentElement.style.setProperty('--widget-scale', String(scale));
+
+      if (w !== null) {
+        frame.style.width = `${w}px`;
+        frame.style.maxWidth = '96vw';
+        frame.classList.add('is-framed');
+      } else {
+        frame.style.width = '100%';
+        frame.style.maxWidth = '36rem';
+        if (h !== null) {
+          frame.classList.add('is-framed');
+        } else {
+          frame.classList.remove('is-framed');
+        }
+      }
+
+      if (h !== null && !prefs.collapsed) {
+        scrollBody.style.maxHeight = `${h}px`;
+      } else {
+        scrollBody.style.maxHeight = 'none';
+      }
+
+      // Автоматически переходим в свёрнутый режим, если пользователь сжал виджет по высоте (< 360px) или включил его вручную
+      const autoCollapsedByHeight = (h !== null && h <= 360);
+      const isCollapsed = Boolean(prefs.collapsed || autoCollapsedByHeight);
+
+      if (isCollapsed) {
+        collapsedView.classList.remove('hidden');
+        expandedView.classList.add('hidden');
+        scrollBody.classList.remove('pb-10');
+        scrollBody.classList.add('pb-6');
+      } else {
+        collapsedView.classList.add('hidden');
+        expandedView.classList.remove('hidden');
+        scrollBody.classList.add('pb-10');
+        scrollBody.classList.remove('pb-6');
+      }
+
+      if (presetBadge) {
+        if (prefs.sizePreset && SIZE_PRESETS[prefs.sizePreset]) {
+          presetBadge.textContent = SIZE_PRESETS[prefs.sizePreset].label;
+        } else if (w !== null || h !== null) {
+          presetBadge.textContent = `${w || 'Авто'}×${h || 'Авто'}`;
+        } else {
+          presetBadge.textContent = 'Сетка 5×6';
+        }
+      }
+    }
+
+    function applySizePreset(presetKey) {
+      const p = SIZE_PRESETS[presetKey];
+      if (!p) return;
+      prefs.sizePreset = presetKey;
+      prefs.widgetWidth = p.width;
+      prefs.widgetHeight = p.height;
+      prefs.widgetScale = p.scale;
+      prefs.collapsed = Boolean(p.collapsed);
+
+      savePrefs();
+      applyWidgetDimensions();
+      renderLessons();
+      updateLiveClockAndStatus();
+      syncThemeStudioUI();
+      showToast(`Формат: ${p.label}`);
+    }
+
+    function onSizeSliderInput() {
+      const wVal = Number(document.getElementById('slider-width').value);
+      const hVal = Number(document.getElementById('slider-height').value);
+
+      prefs.sizePreset = 'custom';
+      prefs.widgetWidth = wVal >= 810 ? null : wVal;
+      prefs.widgetHeight = hVal >= 910 ? null : hVal;
+      prefs.collapsed = (prefs.widgetHeight !== null && prefs.widgetHeight <= 360);
+
+      savePrefs();
+      applyWidgetDimensions();
+      renderLessons();
+      updateLiveClockAndStatus();
+      syncThemeStudioUI();
+    }
+
+    function onScaleSliderInput() {
+      prefs.widgetScale = Number(document.getElementById('slider-scale').value);
+      savePrefs();
+      applyWidgetDimensions();
+      syncThemeStudioUI();
+    }
+
+    function resetWidgetSize() {
+      prefs.sizePreset = 'full';
+      prefs.widgetWidth = null;
+      prefs.widgetHeight = null;
+      prefs.widgetScale = 100;
+      prefs.collapsed = false;
+      savePrefs();
+      applyWidgetDimensions();
+      renderLessons();
+      updateLiveClockAndStatus();
+      syncThemeStudioUI();
+      showToast('Размер виджета сброшен');
+    }
+
+    function syncThemeStudioUI() {
+      ['3x2', '5x2', '5x3', '5x4', '5x6', 'full'].forEach((key) => {
+        const btn = document.getElementById(`size-preset-${key}`);
+        if (!btn) return;
+        if (prefs.sizePreset === key) {
+          btn.classList.add('accent-border', 'accent-text');
+        } else {
+          btn.classList.remove('accent-border', 'accent-text');
+        }
+      });
+
+      const collapseBtn = document.getElementById('studio-collapse-toggle');
+      if (collapseBtn) {
+        collapseBtn.textContent = prefs.collapsed ? 'Включено' : 'Выключено';
+      }
+
+      const wSlider = document.getElementById('slider-width');
+      const hSlider = document.getElementById('slider-height');
+      const sSlider = document.getElementById('slider-scale');
+      const wLabel = document.getElementById('width-val-label');
+      const hLabel = document.getElementById('height-val-label');
+      const sLabel = document.getElementById('scale-val-label');
+
+      if (wSlider && wLabel) {
+        wSlider.value = prefs.widgetWidth !== null ? prefs.widgetWidth : 820;
+        wLabel.textContent = prefs.widgetWidth !== null ? `${prefs.widgetWidth} px` : 'Авто (100%)';
+      }
+      if (hSlider && hLabel) {
+        hSlider.value = prefs.widgetHeight !== null ? prefs.widgetHeight : 920;
+        hLabel.textContent = prefs.widgetHeight !== null ? `${prefs.widgetHeight} px` : 'Без ограничений';
+      }
+      if (sSlider && sLabel) {
+        sSlider.value = prefs.widgetScale || 100;
+        sLabel.textContent = `${prefs.widgetScale || 100}%`;
+      }
+
+      ['light', 'dark', 'auto'].forEach((m) => {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        if (!btn) return;
+        if (prefs.themeMode === m) {
+          btn.className = 'py-2 rounded-xl text-xs font-bold accent-bg text-white shadow-sm transition';
+        } else {
+          btn.className = 'py-2 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 transition';
+        }
+      });
+
+      const presetsContainer = document.getElementById('accent-presets');
+      if (presetsContainer) {
+        presetsContainer.innerHTML = ACCENT_PRESETS.map((p) => {
+          const isSelected = prefs.accentHex.toLowerCase() === p.hex.toLowerCase();
+          return `
+            <button onclick="setAccentColor('${p.hex}')" title="${p.name}"
+              class="w-9 h-9 rounded-full transition-transform hover:scale-110 flex items-center justify-center ${isSelected ? 'ring-2 ring-offset-2 ring-offset-transparent ring-white scale-110 shadow-md' : 'opacity-85'}"
+              style="background-color: ${p.hex};">
+              ${isSelected ? '<span class="w-2.5 h-2.5 rounded-full bg-white"></span>' : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      const hexLabel = document.getElementById('accent-hex-label');
+      if (hexLabel) hexLabel.textContent = prefs.accentHex.toUpperCase();
+
+      const colorPicker = document.getElementById('custom-color-picker');
+      if (colorPicker) colorPicker.value = prefs.accentHex;
+
+      const blurSlider = document.getElementById('slider-blur');
+      const opacitySlider = document.getElementById('slider-opacity');
+      if (blurSlider) blurSlider.value = prefs.blurPx;
+      if (opacitySlider) opacitySlider.value = prefs.glassOpacity;
+
+      const blurLabel = document.getElementById('blur-val-label');
+      const opacityLabel = document.getElementById('opacity-val-label');
+      if (blurLabel) blurLabel.textContent = `${prefs.blurPx}px`;
+      if (opacityLabel) opacityLabel.textContent = `${prefs.glassOpacity}%`;
+
+      ['mesh', 'aurora', 'sunset'].forEach((bg) => {
+        const btn = document.getElementById(`bg-btn-${bg}`);
+        if (!btn) return;
+        if (prefs.backdropType === bg) {
+          btn.classList.add('accent-border', 'accent-text');
+        } else {
+          btn.classList.remove('accent-border', 'accent-text');
+        }
+      });
+    }
+
+    function toggleThemeStudio(forceState) {
+      const modal = document.getElementById('theme-studio-modal');
+      const show = typeof forceState === 'boolean' ? forceState : modal.classList.contains('hidden');
+      if (show) {
+        syncThemeStudioUI();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function setThemeMode(mode) {
+      prefs.themeMode = mode;
+      savePrefs();
+      applyAppearance();
+    }
+
+    function setAccentColor(hex) {
+      prefs.accentHex = hex;
+      savePrefs();
+      applyAppearance();
+    }
+
+    function updateGlassSettings() {
+      prefs.blurPx = Number(document.getElementById('slider-blur').value);
+      prefs.glassOpacity = Number(document.getElementById('slider-opacity').value);
+      savePrefs();
+      applyAppearance();
+    }
+
+    function setBackdropPreset(type) {
+      prefs.backdropType = type;
+      savePrefs();
+      applyAppearance();
+    }
+
+    function handleWallpaperUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxDim = 1080;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          prefs.customWallpaper = canvas.toDataURL('image/jpeg', 0.78);
+          prefs.backdropType = 'custom';
+          savePrefs();
+          applyAppearance();
+          showToast('Обои установлены под стекло!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetAppearance() {
+      const keepCompact = prefs.compact;
+      prefs = { ...DEFAULT_PREFS, compact: keepCompact };
+      savePrefs();
+      applyAppearance();
+      renderLessons();
+      updateLiveClockAndStatus();
+      showToast('Стиль и размер ColorOS 17 сброшены');
+    }
+
+    /**
+     * Интерактивное перетаскивание правого нижнего угла виджета (мышь и тач)
+     */
+    function initCornerResize() {
+      const handle = document.getElementById('resize-handle');
+      const frame = document.getElementById('widget-frame');
+      const scrollBody = document.getElementById('widget-scroll-body');
+      const pill = document.getElementById('resize-pill');
+      if (!handle || !frame) return;
+
+      let startX = 0;
+      let startY = 0;
+      let startW = 0;
+      let startH = 0;
+      let dragging = false;
+
+      function getClientCoords(e) {
+        if (e.touches && e.touches.length > 0) {
+          return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      function onStart(e) {
+        e.preventDefault();
+        const coords = getClientCoords(e);
+        const rect = frame.getBoundingClientRect();
+        const bodyRect = scrollBody.getBoundingClientRect();
+
+        dragging = true;
+        startX = coords.x;
+        startY = coords.y;
+        startW = Math.round(rect.width);
+        startH = Math.round(bodyRect.height);
+
+        frame.classList.add('is-resizing', 'is-framed');
+        pill.classList.remove('hidden');
+        pill.textContent = `${startW} × ${startH} px`;
+      }
+
+      function onMove(e) {
+        if (!dragging) return;
+        if (e.cancelable) e.preventDefault();
+        const coords = getClientCoords(e);
+
+        const deltaX = (coords.x - startX) * 2;
+        const deltaY = coords.y - startY;
+
+        const maxAllowedW = Math.min(800, window.innerWidth - 16);
+        const newW = Math.round(Math.max(230, Math.min(maxAllowedW, startW + deltaX)));
+        const newH = Math.round(Math.max(200, Math.min(900, startH + deltaY)));
+
+        prefs.sizePreset = 'custom';
+        prefs.widgetWidth = newW;
+        prefs.widgetHeight = newH;
+        prefs.collapsed = (newH <= 360);
+
+        applyWidgetDimensions();
+        pill.textContent = `${newW} × ${newH} px ${prefs.collapsed ? '(Свёрнут)' : ''}`;
+      }
+
+      function onEnd() {
+        if (!dragging) return;
+        dragging = false;
+        frame.classList.remove('is-resizing');
+        pill.classList.add('hidden');
+        savePrefs();
+        renderLessons();
+        updateLiveClockAndStatus();
+        syncThemeStudioUI();
+      }
+
+      handle.addEventListener('mousedown', onStart);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+
+      handle.addEventListener('touchstart', onStart, { passive: false });
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onEnd);
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (prefs.themeMode === 'auto') applyAppearance();
+      });
+    }
+
+    function getInitialDayKey() {
+      const jsDay = new Date().getDay();
+      if (jsDay === 0) return 'mon';
+      return JS_DAY_TO_KEY[jsDay] || 'mon';
+    }
+
+    function getTodayDayKey() {
+      const jsDay = new Date().getDay();
+      return JS_DAY_TO_KEY[jsDay] || null;
+    }
+
+    // Возвращает следующий учебный день и его первый урок (для вечера и воскресенья)
+    function getNextSchoolDayFirstLesson(todayKey) {
+      const startIdx = todayKey ? DAY_KEYS.indexOf(todayKey) : -1;
+      for (let offset = 1; offset <= 7; offset++) {
+        const nextKey = DAY_KEYS[(startIdx + offset) % DAY_KEYS.length];
+        const dayObj = scheduleData.days[nextKey];
+        if (dayObj && dayObj.lessons && dayObj.lessons.length > 0) {
+          return { dayObj, lesson: dayObj.lessons[0] };
+        }
+      }
+      return null;
+    }
+
+    function timeToSeconds(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return 0;
+      const [h, m] = hhmm.split(':').map(Number);
+      return (h || 0) * 3600 + (m || 0) * 60;
+    }
+
+    function formatCountdown(totalSeconds) {
+      const sec = Math.max(0, Math.floor(totalSeconds));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    }
+
+    function getLiveStatus(now) {
+      const todayKey = getTodayDayKey();
+      const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
+      if (!todayKey || !scheduleData.days[todayKey]) {
+        const nextSchool = getNextSchoolDayFirstLesson(null);
+        return {
+          state: 'weekend',
+          badge: 'Выходной',
+          title: 'Воскресенье — отдыхаем',
+          subtitle: nextSchool
+            ? `Далее: ${nextSchool.dayObj.name}, ${nextSchool.lesson.subject} (${nextSchool.lesson.start})`
+            : 'Завтра по расписанию: Понедельник',
+          countdown: nextSchool ? `${nextSchool.dayObj.short} ${nextSchool.lesson.start}` : 'Пн 08:00',
+          activeLessonIndex: -1,
+          progress: null,
+          focus: {
+            badge: nextSchool ? `ДАЛЕЕ • ${nextSchool.dayObj.name.toUpperCase()}` : 'ВЫХОДНОЙ',
+            meta: nextSchool ? `10 «Б» • ${nextSchool.lesson.num === '0' ? 'Урок Мужества' : nextSchool.lesson.num + ' урок'} • ${nextSchool.lesson.start}` : '10 «Б»',
+            subject: nextSchool ? nextSchool.lesson.subject : 'Отдыхаем',
+            room: nextSchool ? (nextSchool.lesson.room || '—') : '—',
+            timerCaption: 'Начало первого урока',
+            countdown: nextSchool ? `${nextSchool.dayObj.short} ${nextSchool.lesson.start}` : 'Пн 08:00'
+          }
+        };
+      }
+
+      const lessons = scheduleData.days[todayKey].lessons;
+      if (!lessons || lessons.length === 0) {
+        return {
+          state: 'empty',
+          badge: 'Свободный день',
+          title: 'Уроков не запланировано',
+          subtitle: scheduleData.days[todayKey].name,
+          countdown: '—',
+          activeLessonIndex: -1,
+          progress: null,
+          focus: {
+            badge: 'СВОБОДНЫЙ ДЕНЬ',
+            meta: `10 «Б» • ${scheduleData.days[todayKey].name}`,
+            subject: 'Уроков нет',
+            room: '—',
+            timerCaption: 'Статус',
+            countdown: 'Свободен'
+          }
+        };
+      }
+
+      const first = lessons[0];
+      const firstStart = timeToSeconds(first.start);
+
+      // 1. До начала первого урока -> крупным планом показываем 1-й урок
+      if (nowSec < firstStart) {
+        const diff = firstStart - nowSec;
+        const numLabel = first.num === '0' ? 'Урок Мужества' : `${first.num} урок`;
+        return {
+          state: 'before',
+          badge: 'До начала занятий',
+          title: `Первый: ${first.subject}`,
+          subtitle: `Начало в ${first.start} • Кабинет ${first.room || '—'}`,
+          countdown: `через ${formatCountdown(diff)}`,
+          activeLessonIndex: -1,
+          nextLessonIndex: 0,
+          progress: null,
+          focus: {
+            badge: `ДО НАЧАЛА • ${numLabel.toUpperCase()}`,
+            meta: `10 «Б» • ${first.start} – ${first.end}`,
+            subject: first.subject,
+            room: first.room || '—',
+            timerCaption: 'До звонка на урок',
+            countdown: formatCountdown(diff)
+          }
+        };
+      }
+
+      for (let i = 0; i < lessons.length; i++) {
+        const l = lessons[i];
+        const startSec = timeToSeconds(l.start);
+        const endSec = timeToSeconds(l.end);
+
+        // 2. Сейчас идёт урок -> крупным планом показываем текущий урок
+        if (nowSec >= startSec && nowSec < endSec) {
+          const remaining = endSec - nowSec;
+          const total = Math.max(1, endSec - startSec);
+          const pct = Math.min(100, Math.max(0, Math.round(((nowSec - startSec) / total) * 100)));
+          const numLabel = l.num === '0' ? 'Урок Мужества' : `${l.num} урок`;
+          return {
+            state: 'lesson',
+            badge: `Идёт ${l.num === '0' ? 'Урок Мужества' : l.num + '-й урок'}`,
+            title: l.subject,
+            subtitle: `Кабинет ${l.room || '—'} • Звонок в ${l.end}`,
+            countdown: `осталось ${formatCountdown(remaining)}`,
+            activeLessonIndex: i,
+            progress: { start: l.start, end: l.end, pct },
+            focus: {
+              badge: `СЕЙЧАС • ${numLabel.toUpperCase()}`,
+              meta: `10 «Б» • ${l.start} – ${l.end}`,
+              subject: l.subject,
+              room: l.room || '—',
+              timerCaption: 'До конца урока',
+              countdown: formatCountdown(remaining)
+            }
+          };
+        }
+
+        // 3. Сейчас перемена -> крупным планом показываем следующий урок
+        if (i < lessons.length - 1) {
+          const nextL = lessons[i + 1];
+          const nextStartSec = timeToSeconds(nextL.start);
+          if (nowSec >= endSec && nowSec < nextStartSec) {
+            const remaining = nextStartSec - nowSec;
+            const total = Math.max(1, nextStartSec - endSec);
+            const pct = Math.min(100, Math.max(0, Math.round(((nowSec - endSec) / total) * 100)));
+            const nextNumLabel = nextL.num === '0' ? 'Урок Мужества' : `${nextL.num} урок`;
+            return {
+              state: 'break',
+              badge: 'Перемена',
+              title: `Далее: ${nextL.subject}`,
+              subtitle: `Кабинет ${nextL.room || '—'} • Начало в ${nextL.start}`,
+              countdown: `ещё ${formatCountdown(remaining)}`,
+              activeLessonIndex: -1,
+              nextLessonIndex: i + 1,
+              progress: { start: l.end, end: nextL.start, pct },
+              focus: {
+                badge: `ПЕРЕМЕНА • ДАЛЕЕ ${nextNumLabel.toUpperCase()}`,
+                meta: `10 «Б» • Начало в ${nextL.start} – ${nextL.end}`,
+                subject: nextL.subject,
+                room: nextL.room || '—',
+                timerCaption: 'До начала следующего урока',
+                countdown: formatCountdown(remaining)
+              }
+            };
+          }
+        }
+      }
+
+      // 4. Уроки на сегодня закончились -> показываем первый урок следующего учебного дня
+      const nextSchool = getNextSchoolDayFirstLesson(todayKey);
+      return {
+        state: 'after',
+        badge: 'Уроки окончены',
+        title: 'На сегодня всё!',
+        subtitle: `Занятия завершились в ${lessons[lessons.length - 1].end}`,
+        countdown: 'Свободен',
+        activeLessonIndex: -1,
+        progress: null,
+        focus: {
+          badge: nextSchool ? `УРОКИ ВСЁ • ДАЛЕЕ ${nextSchool.dayObj.short.toUpperCase()}` : 'УРОКИ ОКОНЧЕНЫ',
+          meta: nextSchool
+            ? `10 «Б» • ${nextSchool.dayObj.name}, ${nextSchool.lesson.start}`
+            : `Завершили в ${lessons[lessons.length - 1].end}`,
+          subject: nextSchool ? nextSchool.lesson.subject : 'На сегодня всё!',
+          room: nextSchool ? (nextSchool.lesson.room || '—') : '—',
+          timerCaption: nextSchool ? 'Первый урок завтра' : 'Статус',
+          countdown: nextSchool ? nextSchool.lesson.start : 'Свободен'
+        }
+      };
+    }
+
+    function updateLiveClockAndStatus() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const hhmmss = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const hhmm = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+      document.getElementById('live-clock').textContent = hhmmss;
+      document.getElementById('focus-clock').textContent = hhmm;
+
+      const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+      });
+      const dateStr = dateFormatter.format(now);
+      document.getElementById('current-date-label').textContent =
+        dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+
+      const status = getLiveStatus(now);
+      document.getElementById('live-status-badge').textContent = status.badge;
+      document.getElementById('live-title').textContent = status.title;
+      document.getElementById('live-subtitle').textContent = status.subtitle;
+      document.getElementById('live-countdown').textContent = status.countdown;
+
+      const dotColorClass =
+        status.state === 'lesson' ? 'bg-emerald-400' :
+        status.state === 'break' ? 'bg-amber-400' :
+        status.state === 'before' ? 'bg-sky-400' : 'bg-slate-400';
+
+      document.getElementById('live-status-dot').className = 'w-2 h-2 rounded-full pulse-dot ' + dotColorClass;
+      document.getElementById('focus-status-dot').className = 'w-2.5 h-2.5 shrink-0 rounded-full pulse-dot ' + dotColorClass;
+
+      // Обновляем свёрнутую крупную фокус-карточку
+      if (status.focus) {
+        document.getElementById('focus-badge').textContent = status.focus.badge;
+        document.getElementById('focus-lesson-meta').textContent = status.focus.meta;
+        document.getElementById('focus-subject').textContent = status.focus.subject;
+        document.getElementById('focus-room').textContent = status.focus.room;
+        document.getElementById('focus-timer-caption').textContent = status.focus.timerCaption;
+        document.getElementById('focus-countdown').textContent = status.focus.countdown;
+      }
+
+      const progressWrap = document.getElementById('live-progress-wrap');
+      const focusProgressWrap = document.getElementById('focus-progress-wrap');
+      if (status.progress) {
+        progressWrap.classList.remove('hidden');
+        document.getElementById('live-start-time').textContent = status.progress.start;
+        document.getElementById('live-end-time').textContent = status.progress.end;
+        document.getElementById('live-percent').textContent = `${status.progress.pct}%`;
+        document.getElementById('live-progress-bar').style.width = `${status.progress.pct}%`;
+
+        focusProgressWrap.classList.remove('hidden');
+        document.getElementById('focus-progress-bar').style.width = `${status.progress.pct}%`;
+      } else {
+        progressWrap.classList.add('hidden');
+        focusProgressWrap.classList.add('hidden');
+      }
+
+      if (!isEditMode && selectedDay === getTodayDayKey()) {
+        highlightActiveCard(status.activeLessonIndex, status.nextLessonIndex);
+      }
+    }
+
+    function highlightActiveCard(activeIdx, nextIdx) {
+      const cards = document.querySelectorAll('[data-lesson-idx]');
+      cards.forEach((card) => {
+        const idx = Number(card.getAttribute('data-lesson-idx'));
+        const badge = card.querySelector('.active-lesson-tag');
+        if (idx === activeIdx) {
+          card.classList.add('active-lesson-card');
+          if (badge) {
+            badge.textContent = 'СЕЙЧАС';
+            badge.classList.remove('hidden');
+          }
+        } else if (idx === nextIdx) {
+          card.classList.remove('active-lesson-card');
+          if (badge) {
+            badge.textContent = 'СЛЕДУЮЩИЙ';
+            badge.classList.remove('hidden');
+          }
+        } else {
+          card.classList.remove('active-lesson-card');
+          if (badge) badge.classList.add('hidden');
+        }
+      });
+    }
+
+    function renderDayTabs() {
+      const container = document.getElementById('day-tabs');
+      const todayKey = getTodayDayKey();
+      container.innerHTML = DAY_KEYS.map((key) => {
+        const day = scheduleData.days[key];
+        const isSelected = key === selectedDay;
+        const isToday = key === todayKey;
+        return `
+          <button onclick="selectDay('${key}')"
+            class="relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-bold transition-all active:scale-95 ${
+              isSelected
+                ? 'accent-bg text-white shadow-md'
+                : 'opacity-75 hover:opacity-100 hover:bg-white/10'
+            }">
+            <span>${day.short}</span>
+            ${isToday
+              ? `<span class="mt-0.5 w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : ''}" style="${!isSelected ? 'background-color: var(--accent-hex);' : ''}"></span>`
+              : '<span class="mt-0.5 w-1.5 h-1.5"></span>'}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderLessons() {
+      const dayObj = scheduleData.days[selectedDay];
+      const lessons = dayObj.lessons || [];
+      const todayKey = getTodayDayKey();
+
+      document.getElementById('selected-day-title').textContent = dayObj.name;
+      const todayPill = document.getElementById('today-pill');
+      if (selectedDay === todayKey) {
+        todayPill.classList.remove('hidden');
+      } else {
+        todayPill.classList.add('hidden');
+      }
+
+      if (lessons.length > 0) {
+        const countLabel = pluralizeLessons(lessons.length);
+        document.getElementById('day-summary').textContent =
+          `${countLabel} • ${lessons[0].start}–${lessons[lessons.length - 1].end}`;
+      } else {
+        document.getElementById('day-summary').textContent = 'Нет уроков';
+      }
+
+      const container = document.getElementById('lessons-container');
+      if (lessons.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-3xl cos-glass text-sm opacity-70">
+            На этот день уроков пока нет. Нажми «Править», чтобы добавить.
+          </div>
+        `;
+        return;
+      }
+
+      const liveStatus = selectedDay === todayKey ? getLiveStatus(new Date()) : { activeLessonIndex: -1, nextLessonIndex: -1 };
+      const visibleLessons = lessons.map((lesson, idx) => ({ lesson, idx }));
+
+      container.innerHTML = visibleLessons.map(({ lesson, idx }) => {
+        if (isEditMode) {
+          return renderEditableCard(lesson, idx);
+        }
+        return renderViewCard(lesson, idx, liveStatus);
+      }).join('');
+    }
+
+    function renderViewCard(lesson, idx, liveStatus) {
+      const isActive = idx === liveStatus.activeLessonIndex;
+      const isNext = idx === liveStatus.nextLessonIndex;
+      const compact = prefs.compact;
+
+      return `
+        <div data-lesson-idx="${idx}"
+          class="card-enter rounded-[24px] cos-glass ${compact ? 'p-3' : 'p-3.5 sm:p-4'} ${isActive ? 'active-lesson-card' : ''}">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-2xl flex items-center justify-center font-extrabold text-sm ${
+                isActive ? 'accent-bg text-white shadow-md' : 'cos-glass-elevated'
+              }">
+                ${escapeHtml(lesson.num)}
+              </div>
+
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h4 class="font-bold text-sm sm:text-[15px] truncate">
+                    ${escapeHtml(lesson.subject)}
+                  </h4>
+                  <span class="active-lesson-tag ${isActive || isNext ? '' : 'hidden'} shrink-0 text-[10px] font-extrabold px-2 py-0.5 rounded-full accent-soft-bg accent-text">
+                    ${isActive ? 'СЕЙЧАС' : 'СЛЕДУЮЩИЙ'}
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 text-xs opacity-75 tabular-nums">
+                  <span class="font-semibold">${escapeHtml(lesson.start)} – ${escapeHtml(lesson.end)}</span>
+                  ${!compact && lesson.breakAfter > 0 ? `<span>• перемена ${lesson.breakAfter} мин</span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="shrink-0 flex flex-col items-end">
+              <span class="px-2.5 py-1 rounded-xl cos-glass-elevated text-xs font-bold accent-text">
+                ${lesson.room && lesson.room !== '—' ? 'каб. ' + escapeHtml(lesson.room) : '—'}
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEditableCard(lesson, idx) {
+      return `
+        <div class="card-enter rounded-[24px] cos-glass accent-border p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-1">
+              <input type="text" value="${escapeHtml(lesson.num)}" aria-label="Номер"
+                onchange="updateLessonField(${idx}, 'num', this.value)"
+                class="w-11 text-center font-bold text-xs py-1.5 rounded-xl cos-glass-elevated focus:outline-none" />
+              <input type="text" value="${escapeHtml(lesson.subject)}" aria-label="Предмет" placeholder="Название предмета"
+                onchange="updateLessonField(${idx}, 'subject', this.value)"
+                class="flex-1 font-semibold text-sm px-2.5 py-1.5 rounded-xl cos-glass-elevated focus:outline-none" />
+            </div>
+            <button onclick="deleteLesson(${idx})" title="Удалить урок"
+              class="p-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-xs">
+            <div>
+              <label class="block text-[10px] opacity-65 mb-0.5">Начало</label>
+              <input type="text" value="${escapeHtml(lesson.start)}" placeholder="08:00"
+                onchange="updateLessonField(${idx}, 'start', this.value)"
+                class="w-full px-2 py-1.5 rounded-xl cos-glass-elevated tabular-nums focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] opacity-65 mb-0.5">Конец</label>
+              <input type="text" value="${escapeHtml(lesson.end)}" placeholder="08:40"
+                onchange="updateLessonField(${idx}, 'end', this.value)"
+                class="w-full px-2 py-1.5 rounded-xl cos-glass-elevated tabular-nums focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] opacity-65 mb-0.5">Кабинет</label>
+              <input type="text" value="${escapeHtml(lesson.room)}" placeholder="209"
+                onchange="updateLessonField(${idx}, 'room', this.value)"
+                class="w-full px-2 py-1.5 rounded-xl cos-glass-elevated focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] opacity-65 mb-0.5">Перемена</label>
+              <input type="number" min="0" max="60" value="${Number(lesson.breakAfter) || 0}"
+                onchange="updateLessonField(${idx}, 'breakAfter', Number(this.value))"
+                class="w-full px-2 py-1.5 rounded-xl cos-glass-elevated tabular-nums focus:outline-none" />
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectDay(key) {
+      selectedDay = key;
+      renderDayTabs();
+      renderLessons();
+    }
+
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const toolbar = document.getElementById('edit-toolbar');
+      const btnText = document.getElementById('edit-btn-text');
+      const btn = document.getElementById('btn-edit-mode');
+
+      if (isEditMode) {
+        toolbar.classList.remove('hidden');
+        btnText.textContent = 'Готово';
+        btn.classList.add('accent-border');
+      } else {
+        toolbar.classList.add('hidden');
+        btnText.textContent = 'Править';
+        btn.classList.remove('accent-border');
+        showToast('Изменения сохранены');
+      }
+      renderLessons();
+      updateLiveClockAndStatus();
+    }
+
+    function updateLessonField(idx, field, value) {
+      const lessons = scheduleData.days[selectedDay].lessons;
+      if (lessons[idx]) {
+        lessons[idx][field] = value;
+        saveScheduleData();
+        updateLiveClockAndStatus();
+      }
+    }
+
+    function addLesson() {
+      const lessons = scheduleData.days[selectedDay].lessons;
+      const nextNum = String(lessons.length + 1);
+      lessons.push({
+        num: nextNum,
+        subject: 'Новый урок',
+        room: '209',
+        start: '14:15',
+        end: '14:55',
+        breakAfter: 0
+      });
+      saveScheduleData();
+      renderLessons();
+      showToast('Урок добавлен');
+    }
+
+    function deleteLesson(idx) {
+      const lessons = scheduleData.days[selectedDay].lessons;
+      lessons.splice(idx, 1);
+      saveScheduleData();
+      renderLessons();
+      showToast('Урок удалён');
+    }
+
+    function resetToDefault() {
+      if (!confirmResetPending) {
+        confirmResetPending = true;
+        showToast('Нажми ещё раз для подтверждения сброса');
+        setTimeout(() => { confirmResetPending = false; }, 3500);
+        return;
+      }
+      confirmResetPending = false;
+      scheduleData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveScheduleData();
+      renderDayTabs();
+      renderLessons();
+      updateLiveClockAndStatus();
+      showToast('Восстановлено базовое расписание 10 «Б»');
+    }
+
+    function toggleCompact() {
+      prefs.compact = !prefs.compact;
+      savePrefs();
+      renderLessons();
+      showToast(prefs.compact ? 'Компактный режим' : 'Полный режим');
+    }
+
+    function openJsonModal(mode) {
+      jsonModalMode = mode;
+      const modal = document.getElementById('json-modal');
+      const title = document.getElementById('json-modal-title');
+      const desc = document.getElementById('json-modal-desc');
+      const textarea = document.getElementById('json-textarea');
+      const actionBtn = document.getElementById('json-action-btn');
+
+      if (mode === 'export') {
+        title.textContent = 'Экспорт расписания в JSON';
+        desc.textContent = 'Скопируй код и отправь в чат с просьбой внести замену — потом вставь обновлённый JSON через «Импорт».';
+        textarea.value = JSON.stringify(scheduleData, null, 2);
+        actionBtn.textContent = 'Скопировать JSON';
+      } else {
+        title.textContent = 'Импорт расписания из JSON';
+        desc.textContent = 'Вставь сюда обновлённый JSON-код расписания и нажми «Применить».';
+        textarea.value = '';
+        textarea.placeholder = '{\n  "className": "10 «Б»",\n  ...\n}';
+        actionBtn.textContent = 'Применить JSON';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeJsonModal() {
+      const modal = document.getElementById('json-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleJsonAction() {
+      const textarea = document.getElementById('json-textarea');
+      if (jsonModalMode === 'export') {
+        textarea.select();
+        document.execCommand('copy');
+        showToast('JSON скопирован в буфер обмена!');
+      } else {
+        try {
+          const parsed = JSON.parse(textarea.value);
+          if (!parsed || !parsed.days || !parsed.days.mon) {
+            throw new Error('Неверная структура JSON');
+          }
+          scheduleData = parsed;
+          saveScheduleData();
+          renderDayTabs();
+          renderLessons();
+          updateLiveClockAndStatus();
+          closeJsonModal();
+          showToast('Расписание успешно обновлено!');
+        } catch (e) {
+          showToast('Ошибка в формате JSON: ' + e.message);
+        }
+      }
+    }
+
+    function openBellsModal() {
+      const modal = document.getElementById('bells-modal');
+      const content = document.getElementById('bells-overview-content');
+      const groups = [
+        { title: 'Понедельник, Вторник, Четверг, Пятница', key: 'mon' },
+        { title: 'Среда (с Уроком Мужества)', key: 'wed' },
+        { title: 'Суббота', key: 'sat' }
+      ];
+
+      content.innerHTML = groups.map((g) => {
+        const list = scheduleData.days[g.key].lessons;
+        return `
+          <div class="p-3.5 rounded-2xl cos-glass-elevated">
+            <div class="font-bold accent-text mb-2">${g.title}</div>
+            <div class="space-y-1">
+              ${list.map((l) => `
+                <div class="flex justify-between tabular-nums">
+                  <span>${l.num === '0' ? 'Урок Мужества' : l.num + ' урок'}</span>
+                  <span class="font-semibold">${l.start} – ${l.end} ${l.breakAfter ? `(перемена ${l.breakAfter} мин)` : ''}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBellsModal() {
+      const modal = document.getElementById('bells-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function pluralizeLessons(n) {
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return `${n} урок`;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return `${n} урока`;
+      return `${n} уроков`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2600);
+    }
+
+    // Инициализация
+    applyAppearance();
+    initCornerResize();
+    renderDayTabs();
+    renderLessons();
+    updateLiveClockAndStatus();
+    setInterval(updateLiveClockAndStatus, 1000);
+  </script>
+</body>
+</html>
