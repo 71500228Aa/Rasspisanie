@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "class": "10 Б",
+    "academicYear": "2026-2027",
+    "notes": {
+      "wednesdaySpecial": "Урок Мужества 08:00-08:20, далее уроки 1-7 по отдельному расписанию звонков среды",
+      "breakMinutes": "Значения breakAfterMin взяты из колонки 'Перемена' в расписании звонков"
+    }
+  },
+  "bellSchedules": {
+    "mon_tue": [
+      { "lesson": 1, "start": "08:00", "end": "08:40", "breakAfterMin": 15 },
+      { "lesson": 2, "start": "08:55", "end": "09:35", "breakAfterMin": 15 },
+      { "lesson": 3, "start": "09:50", "end": "10:30", "breakAfterMin": 15 },
+      { "lesson": 4, "start": "10:45", "end": "11:25", "breakAfterMin": 15 },
+      { "lesson": 5, "start": "11:40", "end": "12:20", "breakAfterMin": 15 },
+      { "lesson": 6, "start": "12:35", "end": "13:15", "breakAfterMin": 10 },
+      { "lesson": 7, "start": "13:25", "end": "14:05", "breakAfterMin": null }
+    ],
+    "wed": {
+      "preLesson": {
+        "title": "Урок Мужества",
+        "start": "08:00",
+        "end": "08:20"
+      },
+      "lessons": [
+        { "lesson": 1, "start": "08:30", "end": "09:10", "breakAfterMin": 10 },
+        { "lesson": 2, "start": "09:20", "end": "10:00", "breakAfterMin": 10 },
+        { "lesson": 3, "start": "10:10", "end": "10:50", "breakAfterMin": 10 },
+        { "lesson": 4, "start": "11:00", "end": "11:40", "breakAfterMin": 10 },
+        { "lesson": 5, "start": "11:50", "end": "12:30", "breakAfterMin": 10 },
+        { "lesson": 6, "start": "12:40", "end": "13:20", "breakAfterMin": 5 },
+        { "lesson": 7, "start": "13:25", "end": "14:05", "breakAfterMin": null }
+      ]
+    },
+    "thu_fri": [
+      { "lesson": 1, "start": "08:00", "end": "08:40", "breakAfterMin": 15 },
+      { "lesson": 2, "start": "08:55", "end": "09:35", "breakAfterMin": 15 },
+      { "lesson": 3, "start": "09:50", "end": "10:30", "breakAfterMin": 15 },
+      { "lesson": 4, "start": "10:45", "end": "11:25", "breakAfterMin": 15 },
+      { "lesson": 5, "start": "11:40", "end": "12:20", "breakAfterMin": 15 },
+      { "lesson": 6, "start": "12:35", "end": "13:15", "breakAfterMin": 10 },
+      { "lesson": 7, "start": "13:25", "end": "14:05", "breakAfterMin": null }
+    ],
+    "sat": [
+      { "lesson": 1, "start": "08:00", "end": "08:40", "breakAfterMin": 5 },
+      { "lesson": 2, "start": "08:45", "end": "09:25", "breakAfterMin": 10 },
+      { "lesson": 3, "start": "09:35", "end": "10:15", "breakAfterMin": 10 },
+      { "lesson": 4, "start": "10:25", "end": "11:05", "breakAfterMin": 10 },
+      { "lesson": 5, "start": "11:15", "end": "11:55", "breakAfterMin": null }
+    ]
+  },
+  "days": {
+    "mon": {
+      "bellGroup": "mon_tue",
+      "lessons": [
+        { "lesson": 1, "subject": "Разговоры о важном", "room": "209" },
+        { "lesson": 2, "subject": "История", "room": "209" },
+        { "lesson": 3, "subject": "Обществознание", "room": "209" },
+        { "lesson": 4, "subject": "Физика", "room": "304" },
+        { "lesson": 5, "subject": "Русский язык", "room": "309" },
+        { "lesson": 6, "subject": "Математика", "room": "210" },
+        { "lesson": 7, "subject": "Математика", "room": "210" }
+      ]
+    },
+    "tue": {
+      "bellGroup": "mon_tue",
+      "lessons": [
+        { "lesson": 1, "subject": "Физика", "room": "304" },
+        { "lesson": 2, "subject": "Литература", "room": "309" },
+        { "lesson": 3, "subject": "Биология", "room": "204" },
+        { "lesson": 4, "subject": "Математика", "room": "210" },
+        { "lesson": 5, "subject": "История", "room": "209" },
+        { "lesson": 6, "subject": "Английский язык", "room": "1/3" },
+        { "lesson": 7, "subject": "Математика", "room": "210" }
+      ]
+    },
+    "wed": {
+      "bellGroup": "wed",
+      "lessons": [
+        { "lesson": 1, "subject": "Математика", "room": "210" },
+        { "lesson": 2, "subject": "Математика", "room": "210" },
+        { "lesson": 3, "subject": "Финансовая грамотность", "room": "307" },
+        { "lesson": 4, "subject": "Обществознание", "room": "209" },
+        { "lesson": 5, "subject": "Физическая культура", "room": "б/з" },
+        { "lesson": 6, "subject": "Русское правописание", "room": "309" },
+        { "lesson": 7, "subject": "География", "room": "208" }
+      ]
+    },
+    "thu": {
+      "bellGroup": "thu_fri",
+      "lessons": [
+        { "lesson": 1, "subject": "Физическая культура", "room": "б/з" },
+        { "lesson": 2, "subject": "Английский язык", "room": "1/3" },
+        { "lesson": 3, "subject": "Русский язык", "room": "309" },
+        { "lesson": 4, "subject": "Литература", "room": "309" },
+        { "lesson": 5, "subject": "История", "room": "209" },
+        { "lesson": 6, "subject": "Обществознание", "room": "209" },
+        { "lesson": 7, "subject": "Россия — мои горизонты", "room": "209" }
+      ]
+    },
+    "fri": {
+      "bellGroup": "thu_fri",
+      "lessons": [
+        { "lesson": 1, "subject": "Литература", "room": "309" },
+        { "lesson": 2, "subject": "Математика", "room": "210" },
+        { "lesson": 3, "subject": "Математика", "room": "210" },
+        { "lesson": 4, "subject": "История", "room": "209" },
+        { "lesson": 5, "subject": "ОБЗР", "room": "21" },
+        { "lesson": 6, "subject": "Химия", "room": "202" },
+        { "lesson": 7, "subject": null, "room": null }
+      ]
+    },
+    "sat": {
+      "bellGroup": "sat",
+      "lessons": [
+        { "lesson": 1, "subject": "Обществознание", "room": "209" },
+        { "lesson": 2, "subject": "Английский язык/информатика", "room": "3/312" },
+        { "lesson": 3, "subject": "Индивидуальный проект", "room": "20" },
+        { "lesson": 4, "subject": "Английский язык/информатика", "room": "1/312" },
+        { "lesson": 5, "subject": "Физическая культура", "room": "б/з" }
+      ]
+    }
+  }
+}
+```[cite: 1, 2]
+
+### Как этим пользоваться дальше
+* **Для быстрых замен:** просто скинь мне этот JSON (или напиши, что поменять, например: *«в четверг 3-м уроком вместо русского поставь физику в 304»*), и я выдам обновлённый кусок или весь JSON.
+* **Для KWGT:** сохрани этот файл как `schedule.json` в публичном репозитории или на хостинге и бери поля через `$wg("RAW_ССЫЛКА", json, "days.mon.lessons[0].subject")$` (подставив нужный день и индекс урока).
+
+Какой формат вывода в виджете KWGT хочешь сделать первым: крупную карточку «сейчас / следующий урок» или компактный список уроков на день?
